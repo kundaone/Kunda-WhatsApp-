@@ -1,0 +1,83 @@
+export default {
+  async fetch(request, env) {
+    // CORS headers (ನಿಮ್ಮ HTML ವೆಬ್‌ಸೈಟ್‌ನಿಂದ ಕರೆ ಮಾಡಲು)
+    const corsHeaders = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+    };
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers: corsHeaders });
+    }
+
+    if (request.method !== "POST") {
+      return new Response(JSON.stringify({ error: "Method not allowed" }), {
+        status: 405,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    try {
+      const { to_phone, message, template_name, lang_code } = await request.json();
+
+      if (!to_phone) {
+        return new Response(JSON.stringify({ error: "to_phone is required" }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      // ನಂಬರ್ ಸ್ವಚ್ಛಗೊಳಿಸಿ 91 ಸೇರಿಸುವುದು
+      let cleanPhone = String(to_phone).replace(/\D/g, "");
+      if (cleanPhone.length === 10) {
+        cleanPhone = "91" + cleanPhone;
+      }
+
+      const url = `https://graph.facebook.com/v21.0/${env.WHATSAPP_PHONE_NUMBER_ID}/messages`;
+
+      // template_name ಕೊಟ್ಟಿದ್ದರೆ Template ಕಳುಹಿಸುತ್ತದೆ, ಇಲ್ಲದಿದ್ದರೆ Text ಮೆಸೇಜ್ ಕಳುಹಿಸುತ್ತದೆ
+      const waPayload = template_name
+        ? {
+            messaging_product: "whatsapp",
+            to: cleanPhone,
+            type: "template",
+            template: {
+              name: template_name,
+              language: { code: lang_code || "en_US" },
+            },
+          }
+        : {
+            messaging_product: "whatsapp",
+            recipient_type: "individual",
+            to: cleanPhone,
+            type: "text",
+            text: {
+              preview_url: false,
+              body: message || "KundaOne Notification",
+            },
+          };
+
+      const waRes = await fetch(url, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${env.WHATSAPP_ACCESS_TOKEN}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(waPayload),
+      });
+
+      const waData = await waRes.json();
+
+      return new Response(JSON.stringify({ ok: waRes.ok, data: waData }), {
+        status: waRes.status,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    } catch (err) {
+      return new Response(JSON.stringify({ error: err.message }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+  },
+};
