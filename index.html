@@ -1,9 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="kn">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#071529">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KundaOne">
   <title>KundaOne - Customer App</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,18 +46,24 @@
     }
 
     html, body {
+      height: auto !important;
+      min-height: 100%;
       touch-action: pan-y;
-      overscroll-behavior: none;
+      overscroll-behavior-y: auto;
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
       background: var(--bg);
       color: var(--text);
       overflow-x: hidden;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
     }
 
     body {
+      min-height: 100vh;
       padding-bottom: calc(var(--bottom-nav-h) + 90px + env(safe-area-inset-bottom, 0px));
+      -webkit-overflow-scrolling: touch;
     }
 
     input, textarea, select {
@@ -511,7 +521,131 @@
     .coupon-tags-inline { display: flex; gap: 5px; flex-wrap: wrap; }
     .coupon-code-chip { background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; cursor: pointer; transition: transform 0.12s ease; }
     .coupon-row { display: flex; gap: 8px; margin-top: 4px; }
-  </style>
+  
+
+    /* KUNDAONE SIGNATURE PREMIUM APP FINISH — visual-only enhancement */
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --radius-lg: 22px;
+      --radius-md: 18px;
+      --shadow-card: 0 10px 28px rgba(7, 21, 41, .065), 0 2px 6px rgba(7, 21, 41, .035);
+      --shadow-elevated: 0 18px 44px rgba(7, 21, 41, .16);
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      background: radial-gradient(ellipse at 50% -8%, rgba(255,255,255,.98) 0%, #f4f6fa 48%, #edf1f7 100%);
+      color: #101c2e;
+      -webkit-text-size-adjust: 100%;
+      text-rendering: optimizeLegibility;
+    }
+    header {
+      background: linear-gradient(125deg, #061326 0%, #102b4d 58%, #173b60 100%);
+      border-bottom: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 7px 24px rgba(4,13,26,.19);
+    }
+    .brand-logo-box {
+      width: 46px; height: 46px; border-radius: 15px;
+      box-shadow: 0 5px 16px rgba(0,0,0,.2), inset 0 0 0 1px rgba(255,255,255,.75);
+    }
+    .brand h1 { letter-spacing: -.65px; font-size: 1.3rem; }
+    .container { padding: 16px 14px 22px; }
+    .card, .festival-wish-banner, .checkin-streak-card, .delivery-slot-banner {
+      border-radius: 21px;
+      box-shadow: var(--shadow-card);
+    }
+    .card { border-color: rgba(218,226,237,.9); }
+    .prod-card, .hotel-card, .wallet-pack-card {
+      border-radius: 19px !important;
+      overflow: hidden;
+      box-shadow: 0 7px 20px rgba(7,21,41,.075) !important;
+      border-color: rgba(220,228,238,.95) !important;
+    }
+    button, .btn, .cat-btn, .bnav-btn, .hotel-card, .prod-card {
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+    .btn, .cat-btn, .checkin-claim-btn {
+      border-radius: 14px;
+      transition: transform .16s ease, filter .16s ease, box-shadow .16s ease;
+    }
+    .btn:active, .cat-btn:active, .checkin-claim-btn:active { filter: brightness(.96); }
+    .bottom-nav {
+      background: rgba(255,255,255,.96);
+      border-top: 1px solid rgba(213,222,234,.95);
+      box-shadow: 0 -7px 26px rgba(7,21,41,.085);
+      padding-left: max(4px, env(safe-area-inset-left));
+      padding-right: max(4px, env(safe-area-inset-right));
+    }
+    .bottom-nav-inner { max-width: 660px; }
+    .bnav-btn { gap: 5px; font-size: .72rem; letter-spacing: -.1px; }
+    .bnav-icon-pill { width: 56px; height: 32px; }
+    .bnav-btn.active .bnav-icon-pill {
+      background: linear-gradient(135deg, #fff0df 0%, #ffe2c4 100%);
+      box-shadow: inset 0 0 0 1px rgba(249,115,22,.08);
+    }
+    .modal-sheet {
+      border-radius: 27px 27px 0 0;
+      padding-top: 14px;
+    }
+    ::-webkit-scrollbar { width: 0; height: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .card, .prod-card, .hotel-card { transition: box-shadow .2s ease, transform .2s ease; }
+      .prod-card:active, .hotel-card:active { transform: scale(.985); }
+    }
+    @media (min-width: 700px) {
+      body { background: #eef2f7; }
+      .container { padding-left: 18px; padding-right: 18px; }
+    }
+
+  
+
+    /* KundaOne Ultra Premium polish: crisp blue SVG navigation, no emoji footer */
+    .bottom-nav {
+      background: rgba(255,255,255,.97) !important;
+      border-top: 1px solid rgba(191,219,254,.72) !important;
+      box-shadow: 0 -10px 34px rgba(15, 40, 75, .11) !important;
+      backdrop-filter: blur(24px) saturate(1.25) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(1.25) !important;
+    }
+    .bnav-btn { color: #52708f !important; font-weight: 700 !important; letter-spacing: -.15px; }
+    .bnav-btn svg {
+      width: 24px !important; height: 24px !important;
+      stroke: #416b99 !important; stroke-width: 1.9 !important;
+      filter: drop-shadow(0 1px 1px rgba(30,64,110,.08));
+    }
+    .bnav-btn.active { color: #0b2b50 !important; }
+    .bnav-btn.active .bnav-icon-pill {
+      background: linear-gradient(145deg, #eaf4ff 0%, #d8eaff 100%) !important;
+      box-shadow: inset 0 0 0 1px rgba(37,99,160,.15), 0 4px 12px rgba(37,99,160,.10) !important;
+    }
+    .bnav-btn.active svg { stroke: #1765a8 !important; stroke-width: 2.15 !important; }
+    .bnav-icon-pill { width: 58px !important; height: 34px !important; border-radius: 13px !important; }
+    .bottom-nav-inner { max-width: 700px !important; }
+
+    /* Premium product presentation while preserving existing product content */
+    .prod-card, .hotel-card {
+      border-radius: 25px !important;
+      border: 1px solid rgba(210,222,237,.92) !important;
+      box-shadow: 0 12px 30px rgba(12,35,64,.075), 0 2px 5px rgba(12,35,64,.035) !important;
+      background: linear-gradient(155deg, #ffffff 0%, #fcfdff 100%) !important;
+    }
+    .prod-img-wrap {
+      border-radius: 19px !important;
+      border: 1px solid #dce7f3 !important;
+      background: linear-gradient(145deg,#f2f7fd,#eaf1f9) !important;
+    }
+    .prod-body h3 { letter-spacing: -.35px; }
+    .prod-card .btn, .prod-card button { font-weight: 800; }
+    .cat-btn { box-shadow: 0 3px 10px rgba(15,40,75,.045); }
+    .cat-btn.active { box-shadow: 0 5px 14px rgba(249,115,22,.15); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .bnav-icon-pill, .bnav-btn, .prod-card, .hotel-card {
+        transition: background .22s ease, color .22s ease, box-shadow .22s ease, transform .18s ease !important;
+      }
+    }
+</style>
 </head>
 <body>
 
@@ -1051,9 +1185,7 @@
     document.addEventListener("gesturestart", function(e) { e.preventDefault(); }, { passive: false });
     document.addEventListener("gesturechange", function(e) { e.preventDefault(); }, { passive: false });
     document.addEventListener("gestureend", function(e) { e.preventDefault(); }, { passive: false });
-    document.addEventListener("touchmove", function(e) {
-      if (e.touches && e.touches.length > 1) e.preventDefault();
-    }, { passive: false });
+    // Keep native one-finger vertical scrolling enabled on mobile browsers.
     let lastTouchEnd = 0;
     document.addEventListener("touchend", function(e) {
       const now = Date.now();
@@ -1415,41 +1547,12 @@
   }
 
   window.topUpFamilyWalletWithRazorpay = function(rechargeAmt, bonusAmt) {
-    const amt = Math.max(1, Math.round(safeNum(rechargeAmt, 0)));
-    const bon = Math.max(0, Math.round(safeNum(bonusAmt, 0)));
-    const totalCredit = amt + bon;
-    const p = getProfile();
-    const phone = normalizePhone10(p?.phone || "");
-
-    const completeTopUp = payId => {
-      const newBal = creditUserFamilyWallet(amt, bon, payId);
-      renderFamilyWalletTopUpPacks();
-      toast(`✅ ₹${totalCredit.toLocaleString()} Family Wallet ಗೆ ಜಮಾ ಆಗಿದೆ! New Bal: ₹${newBal.toLocaleString()}`);
-    };
-
-    if (typeof window.Razorpay === "function") {
-      try {
-        const rzp = new window.Razorpay({
-          key: RAZORPAY_API_KEY_ID,
-          amount: Math.round(amt * 100),
-          currency: "INR",
-          name: "KundaOne Family Wallet",
-          description: `Pay ₹${amt} ➔ Get ₹${totalCredit} (+₹${bon} Bonus)`,
-          prefill: { name: p?.name || "", contact: phone, email: p?.email || "" },
-          theme: { color: "#0b2545" },
-          handler: resp => completeTopUp(resp.razorpay_payment_id || ""),
-          modal: { ondismiss: () => toast("Razorpay Top-Up ರದ್ದಾಗಿದೆ.") }
-        });
-        rzp.open();
-        return;
-      } catch (e) {}
-    }
-    completeTopUp("RAZORPAY_DIRECT_TOPUP");
+    // Online wallet credits are paused until trusted server-side Razorpay
+    // order creation and signature verification are configured.
+    toast("⚠️ Wallet Top-Up ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ. ಸುರಕ್ಷಿತ Payment Verification server setup ಆದ ನಂತರ ಸಕ್ರಿಯಗೊಳಿಸಲಾಗುತ್ತದೆ.");
+    console.warn("Wallet top-up blocked: trusted payment verification endpoint is not configured.");
   };
 
-  /* =========================================================
-     TOP PROMOTER REFERRAL LEADERBOARD — CASH PRIZE ONLY
-  ========================================================= */
   function renderTopPromotersLeaderboard() {
     const card = document.getElementById("topPromotersLeaderboardCard");
     if (!card) return;
@@ -2298,12 +2401,27 @@
   };
 
   async function rtdbPut(path, val) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
     try {
-      const c = new AbortController(), t = setTimeout(() => c.abort(), 5000);
-      await fetch(`${RTDB_BASE}/${path}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(val), signal: c.signal });
-      clearTimeout(t);
-    } catch (e) {
-      console.warn("RTDB write warning:", path, e);
+      const response = await fetch(`${RTDB_BASE}/${path}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(val),
+        signal: controller.signal
+      });
+      if (!response.ok) {
+        const detail = await response.text().catch(() => "");
+        console.error("RTDB write rejected:", path, response.status, detail);
+        return false;
+      }
+      const result = await response.json().catch(() => null);
+      return !(result && result.error);
+    } catch (error) {
+      console.error("RTDB write failed:", path, error);
+      return false;
+    } finally {
+      clearTimeout(timeoutId);
     }
   }
   async function rtdbGet(path) {
@@ -2429,7 +2547,11 @@
       createdAt: new Date().toLocaleString()
     };
 
-    await rtdbPut(`users_profile/${phone}`, userRecord);
+    const profileSaved = await rtdbPut(`users_profile/${phone}`, userRecord);
+    if (!profileSaved) {
+      toast("❌ ಖಾತೆ ಮಾಹಿತಿ ಸರ್ವರ್‌ಗೆ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. Internet / Firebase Rules ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");
+      return;
+    }
     localStorage.setItem(PROFILE_KEY, JSON.stringify(userRecord));
     localStorage.setItem(SESSION_KEY, phone);
     enterMainApp(userRecord);
@@ -2524,13 +2646,19 @@
     }
   };
 
-  window.logoutUserApp = function() {
-    localStorage.removeItem(SESSION_KEY);
-    closeModal("accountModal");
-    document.getElementById("mainAppShell").style.display = "none";
-    document.getElementById("authGateScreen").style.display = "flex";
-    switchAuthMode("login");
-    toast("Logout ಆಗಿದೆ.");
+  window.logoutUserApp = async function() {
+    try {
+      if (fbAuth) await (await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")).signOut(fbAuth);
+    } catch (error) {
+      console.warn("Firebase sign-out warning:", error);
+    } finally {
+      localStorage.removeItem(SESSION_KEY);
+      closeModal("accountModal");
+      document.getElementById("mainAppShell").style.display = "none";
+      document.getElementById("authGateScreen").style.display = "flex";
+      switchAuthMode("login");
+      toast("Logout ಆಗಿದೆ.");
+    }
   };
 
   function enterMainApp(userObj) {
@@ -3586,8 +3714,12 @@
   async function finalizeOrderPlacement(orderObj) {
     const mergedOrders = mergeById(normalizeArr(await rtdbGet("orders")), [...getOrders(), orderObj], "id");
     mergedOrders.sort((a, b) => safeNum(b.createdTs, 0) - safeNum(a.createdTs, 0));
+    const saved = await rtdbPut("orders", mergedOrders);
+    if (!saved) {
+      toast("❌ ಆರ್ಡರ್ ಸರ್ವರ್‌ಗೆ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. ಆರ್ಡರ್ Confirm ಆಗಿಲ್ಲ.");
+      return false;
+    }
     localStorage.setItem(ORDERS_KEY, JSON.stringify(mergedOrders));
-    await rtdbPut("orders", mergedOrders);
 
     if (safeNum(orderObj.kundaCoinsRedeemed, 0) > 0) {
       const cleanPhone = normalizePhone10(orderObj.phone || "");
@@ -3705,6 +3837,8 @@
     };
 
     if (payMethod === "RAZORPAY" && b.grandTotal > 0) {
+      toast("⚠️ Online Payment ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ. ಸುರಕ್ಷಿತ server-side payment verification setup ಆದ ನಂತರ ಸಕ್ರಿಯಗೊಳಿಸಲಾಗುತ್ತದೆ. COD ಆಯ್ಕೆಮಾಡಿ.");
+      return;
       if (typeof window.Razorpay !== "function") {
         toast("⚠️ Razorpay ಪೇಮೆಂಟ್ ಗೇಟ್‌ವೇ ಲೋಡ್ ಆಗುತ್ತಿದೆ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.");
         return;
