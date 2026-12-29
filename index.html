@@ -1075,7 +1075,6 @@
         </div>
       </div>
       <div class="hdr-btns">
-        <button type="button" class="btn btn-sm" id="headerBellBtn" title="Enable Order Notifications" aria-label="Enable Order Notifications" onclick="requestOrderNotificationsPermission()" style="background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.28); padding:7px 10px;">🔔</button>
         <button type="button" class="btn btn-sm btn-accent" onclick="openModal('adInquiryModal')">📢 Ad ತಂದುಕೊಡಿ</button>
       </div>
     </div>
@@ -1354,7 +1353,6 @@
     </div>
 
     <div id="apane-profile">
-      <button type="button" class="btn btn-accent" id="accountEnableNotifBtn" style="width:100%; margin-bottom:10px; padding:11px 14px; font-size:0.88rem;" onclick="requestOrderNotificationsPermission()">🔔 Enable Notifications (ಆರ್ಡರ್ ಅಪ್‌ಡೇಟ್ ಆನ್ ಮಾಡಿ)</button>
       <div class="kundacoins-box">
         <small id="profileKundaCoinsSub">🪙 KundaCoins Loyalty Balance (10 KundaCoins = ₹1 • Orders Only, No Cash Withdraw)</small>
         <b id="profileKundaCoinsDisplay">₹0 (0 KundaCoins)</b>
@@ -4001,145 +3999,9 @@
     }
   }
 
-  function syncNotificationButtonStates() {
-    const accBtn = document.getElementById("accountEnableNotifBtn");
-    const hdrBtn = document.getElementById("headerBellBtn");
-    const perm = (typeof Notification !== "undefined") ? Notification.permission : "default";
-    if (accBtn) {
-      if (perm === "granted") {
-        accBtn.textContent = "🔔 Notifications Active ✅";
-        accBtn.classList.remove("btn-accent");
-        accBtn.classList.add("btn-success");
-      } else {
-        accBtn.textContent = "🔔 Enable Notifications (ಆರ್ಡರ್ ಅಪ್‌ಡೇಟ್ ಆನ್ ಮಾಡಿ)";
-        accBtn.classList.remove("btn-success");
-        accBtn.classList.add("btn-accent");
-      }
-    }
-    if (hdrBtn) {
-      if (perm === "granted") {
-        hdrBtn.textContent = "🔔✅";
-        hdrBtn.title = "Notifications Active";
-      } else {
-        hdrBtn.textContent = "🔔";
-        hdrBtn.title = "Enable Order Notifications";
-      }
-    }
-  }
-
-  function showNotifFeedback(msg, isSuccess) {
-    if (typeof window.toast === "function") {
-      try { window.toast(msg); } catch (e) {}
-    }
-    try { alert(msg); } catch (e) {}
-    if (isSuccess) syncNotificationButtonStates();
-  }
-
-  async function ensureFirebaseCompatMessaging() {
-    if (window.firebase && typeof window.firebase.messaging === "function") {
-      return window.firebase;
-    }
-    const loadScript = (src) => new Promise((resolve) => {
-      if (document.querySelector(`script[src="${src}"]`)) return resolve(true);
-      const s = document.createElement("script");
-      s.src = src;
-      s.async = true;
-      s.onload = () => resolve(true);
-      s.onerror = () => resolve(false);
-      document.head.appendChild(s);
-    });
-    const okApp = await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
-    const okMsg = await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js");
-    if (!okApp || !okMsg || !window.firebase) return null;
-    const cfg = {
-      apiKey: "AIzaSyD8Iaz4XcIOJ630yFtEEBHKcsBo5Rnknok",
-      authDomain: "kundaone-6c532.firebaseapp.com",
-      databaseURL: "https://kundaone-6c532-default-rtdb.firebaseio.com",
-      projectId: "kundaone-6c532",
-      storageBucket: "kundaone-6c532.firebasestorage.app",
-      messagingSenderId: "850683101658",
-      appId: "1:850683101658:web:584be406946ed8e59ec0e3"
-    };
-    if (!window.firebase.apps || !window.firebase.apps.length) {
-      window.firebase.initializeApp(cfg);
-    }
-    return window.firebase;
-  }
-
-  async function saveFcmTokenToRtdb(token) {
-    if (!token) return;
-    window.kundaoneFcmToken = token;
-    const phone = (localStorage.getItem("kundaone_logged_in_phone_v1") || "").replace(/\D/g, "");
-    if (!phone) return;
-    if (typeof rtdbPut === "function") {
-      await rtdbPut(`users_profile/${phone}/fcmToken`, token).catch(() => {});
-    } else {
-      await fetch(`https://kundaone-6c532-default-rtdb.firebaseio.com/kundafresh_rtdb/users_profile/${phone}/fcmToken.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(token)
-      }).catch(() => {});
-    }
-  }
-
-  window.syncNotificationButtonStates = syncNotificationButtonStates;
-
-  window.requestOrderNotificationsPermission = async function() {
-    if (typeof window === "undefined" || !("Notification" in window)) {
-      showNotifFeedback("⚠️ ಈ ಬ್ರೌಸರ್ Notifications ಬೆಂಬಲಿಸುವುದಿಲ್ಲ.", false);
-      return;
-    }
-    if (Notification.permission === "denied") {
-      showNotifFeedback(
-        "⚠️ Notifications Block ಆಗಿವೆ! Chrome ನಲ್ಲಿ Address Bar ಪಕ್ಕದ Lock / Settings (tune) ಐಕಾನ್ ಒತ್ತಿ → Permissions → Notifications → Allow ಮಾಡಿ.",
-        false
-      );
-      syncNotificationButtonStates();
-      return;
-    }
-    try {
-      const permission = await Notification.requestPermission();
-      syncNotificationButtonStates();
-      if (permission !== "granted") {
-        showNotifFeedback(
-          "⚠️ Notifications Block ಆಗಿವೆ! Chrome Site Settings → Notifications → Allow ಆನ್ ಮಾಡಿ.",
-          false
-        );
-        return;
-      }
-      const reg = ("serviceWorker" in navigator)
-        ? await navigator.serviceWorker.register("./firebase-messaging-sw.js", { scope: "./" }).catch(() => null)
-        : null;
-      const fbCompat = await ensureFirebaseCompatMessaging();
-      if (fbCompat && typeof fbCompat.messaging === "function") {
-        const supported = await (typeof fbCompat.messaging.isSupported === "function"
-          ? fbCompat.messaging.isSupported()
-          : Promise.resolve(true));
-        if (supported) {
-          const messaging = fbCompat.messaging();
-          const token = await messaging.getToken({
-            vapidKey: FCM_VAPID_KEY,
-            serviceWorkerRegistration: reg || undefined
-          }).catch(() => null);
-          if (token) {
-            await saveFcmTokenToRtdb(token);
-          }
-        }
-      }
-      showNotifFeedback("✅ Notifications Enabled!", true);
-    } catch (err) {
-      console.warn("Notification permission error:", err);
-      showNotifFeedback(
-        "⚠️ Notification ಆನ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. Chrome Site Settings → Notifications → Allow ಪರಿಶೀಲಿಸಿ.",
-        false
-      );
-    }
-  };
-
   window.addEventListener("DOMContentLoaded", () => {
     syncConfigAndRates();
-    syncNotificationButtonStates();
-    initKundaOneFCM().finally(syncNotificationButtonStates);
+    initKundaOneFCM();
   });
 })();
 </script>
